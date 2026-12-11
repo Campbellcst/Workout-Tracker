@@ -1,4 +1,4 @@
-const db = require("./queries.js");
+const db = require("../queries/exercisesQueries.js");
 
 async function getExercises(req, res) {
     try {

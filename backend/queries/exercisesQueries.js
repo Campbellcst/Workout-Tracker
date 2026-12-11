@@ -1,5 +1,5 @@
-const pool = require("./pool.js");
-//Need for exercise table: get all, get one, add new, update, delete
+const pool = require("../pool.js");
+
 async function getExercisesQuery() {
     const result = await pool.query('SELECT * FROM exercises ORDER BY id');
     return result.rows;

@@ -3,7 +3,7 @@
 // or ^^^^^
 const express = require("express"); 
 const router = express.Router();
-const controller = require("./controller.js");
+const controller = require("../controllers/exercisesController.js");
 
 router.get("/", controller.getExercises);
 router.get("/:id", controller.getExercise);
