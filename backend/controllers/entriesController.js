@@ -41,10 +41,38 @@ async function addEntry(req, res) {
     }
 }
 
+async function updateEntry(req, res) {
+     try {
+        const {exercise_id, workout_date, reps, duration, notes} = req.body;
+        const entryId = req.params.id;
+        
+        if (!exercise_id || !workout_date || !reps || !duration || !notes) {
+            return res.status(400).json({Error: "All fields are required"});
+        }
+
+        const entries = await db.updateEntryQuery(entryId, exercise_id, workout_date, reps, duration, notes);
+        res.json(entries);
+    } catch(err) {
+        console.log(err);
+        res.status(500).json({ error: "Error updating entry"})
+    }
+}
+
+async function deleteEntry(req, res) {
+    try {
+        const entryId = req.params.id;
+        const entry = await db.deleteEntryQuery(entryId);
+        res.json(entry);
+    } catch(err) {
+        console.log(err);
+        res.status(500).json({ error: "Error deleting entry"})
+    }
+}
+
 module.exports = {
     getEntries,
     getEntry,
     addEntry,
-    // updateEntries,
-    // deleteEntries,
+    updateEntry,
+    deleteEntry,
 };

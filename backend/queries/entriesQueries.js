@@ -17,7 +17,7 @@ async function addEntryQuery(exercise_id, workout_date, reps, duration, notes) {
 }
 
 async function updateEntryQuery(entry_id, exercise_id, workout_date, reps, duration, notes) {
-    const {rows} = await pool.query('UPDATE entries SET exercise_id=$2, workout_date=$3 reps=$4, notes=$5 WHERE id=$1 RETURNING *', [entry_id, exercise_id, workout_date, reps, duration, notes]);
+    const {rows} = await pool.query('UPDATE entries SET exercise_id=$2, workout_date=$3, reps=$4, duration=$5, notes=$6 WHERE id=$1 RETURNING *', [entry_id, exercise_id, workout_date, reps, duration, notes]);
     return rows;
 }
 

@@ -25,16 +25,10 @@ async function deleteExerciseQuery(exercise_id) {
     return rows;
 }
 
-async function getEntriesQuery() {
-    const { rows } = await pool.query('SELECT * FROM entries');
-    return rows;
-}
-
 module.exports = {
     getExercisesQuery,
     getExerciseQuery,
     addExerciseQuery,
     updateExerciseQuery,
     deleteExerciseQuery,
-    getEntriesQuery,
 };
