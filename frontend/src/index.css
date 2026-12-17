@@ -1,0 +1,10 @@
+:root {
+  --white: #dfdbcb;
+  --blue: #306e8a;
+  --grey: #1f2629;
+  --black: #1a1a1a;
+}
+
+* {
+  margin: 0;
+}
