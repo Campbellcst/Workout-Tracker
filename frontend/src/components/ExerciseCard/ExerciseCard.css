@@ -34,3 +34,10 @@
     padding: 12px;
 }
 
+.attEquipment {
+    display: inline;
+}
+
+.attTarget_Muscle {
+    display: inline;
+}

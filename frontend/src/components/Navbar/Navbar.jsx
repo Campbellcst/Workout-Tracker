@@ -1,14 +1,15 @@
 import "./Navbar.css";
 import logo from "../../assets/dumbbell.svg";
-import { Link } from "react-router"
+import { Link } from "react-router";
 
 function Navbar() {
   return (
     <div className="navbarContainer">
       <div className="title">
-        <img src={logo} />
-
-        <h1 className="title">RepLog</h1>
+        <Link to="/" className="title">
+          <img src={logo} />
+          <h1 className="title">RepLog</h1>
+        </Link>
       </div>
 
       <div className="options">
@@ -35,4 +36,3 @@ function Navbar() {
 }
 
 export default Navbar;
-

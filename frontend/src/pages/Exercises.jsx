@@ -1,32 +1,52 @@
 import { useState, useEffect } from "react";
 import ExerciseCard from "../components/ExerciseCard/ExerciseCard";
+import "./Exercises.css";
+import Navbar from "../components/Navbar/Navbar";
 
 function Exercises() {
-  const [name, setName] = useState("");
-  const [category, setCategory] = useState("");
-  const [equipment, setEquipment] = useState("");
+  const [exerciseList, setExerciseList] = useState([]);
+  const [displayLimit, setDisplayLimit] = useState(20);
 
   useEffect(() => {
-    async function getExercise() {
+    async function getExercises() {
       try {
-        const response = await fetch("http://localhost:3000/exercises/194");
+        const response = await fetch("http://localhost:3000/exercises");
         const exercise = await response.json();
 
-        setName(exercise[0].name);
-        setCategory(exercise[0].category);
-        setEquipment(exercise[0].equipment);
+        setExerciseList(exercise);
       } catch (error) {
         console.error("Error fetching exercise:", error);
       }
     }
 
-    getExercise();
+    getExercises();
   }, []);
 
+  function handleClick() {
+    let oldDisplayLimit = displayLimit;
+    setDisplayLimit(oldDisplayLimit + 20);
+  }
 
   return (
     <>
-      <ExerciseCard category={category} name={name} equipment={equipment} />
+        <Navbar />
+      <div className="exerciseLayout">
+        {exerciseList.slice(0, displayLimit).map((exercise) => (
+          <ExerciseCard
+            key={exercise.id}
+            category={exercise.category}
+            name={exercise.name}
+            equipment={exercise.equipment}
+            target_muscle={exercise.target_muscle}
+            secondary_muscles={exercise.secondary_muscles.join(" - ")}
+          />
+        ))}
+
+        
+      </div>
+      <button className="seeMoreBtn" onClick={handleClick}>
+          See More
+        </button>
     </>
   );
 }
