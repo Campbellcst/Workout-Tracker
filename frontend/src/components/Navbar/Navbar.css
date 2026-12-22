@@ -5,6 +5,8 @@
   color: var(--black);
   font-family: "Times New Roman", Times, serif;
   padding: 10px 30px 10px 30px;
+  position: sticky;
+  top: 0;
 }
 
 .title {

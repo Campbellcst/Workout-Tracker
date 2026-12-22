@@ -7,7 +7,7 @@ const controller = require("../controllers/exercisesController.js");
 
 router.get("/", controller.getExercises);
 router.get("/:id", controller.getExercise);
-router.post("/", controller.addExercise);
+router.post("/:id", controller.addExercise);
 router.put("/:id", controller.updateExercise);
 router.delete("/:id", controller.deleteExercise);
 

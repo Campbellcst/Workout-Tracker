@@ -28,12 +28,12 @@ async function getExercise(req, res) {
 
 async function addExercise(req, res) {
     try {
-        const {name, type} = req.body;
-    
-        if (!name, !type) {
+        const {name, category, target_muscle, secondary_muscles, equipment, instructions, external_id} = req.body;
+        const created_by = req.params.created_by;
+        if (!name) {
             res.status(400).json({Error: "All fields are required"});
         }
-        const exercise = await db.addExerciseQuery(name, type);
+        const exercise = await db.addExerciseQuery(name, category, target_muscle, secondary_muscles, equipment, instructions, external_id, created_by);
         res.json(exercise);
     } catch(err) {
         console.log(err);

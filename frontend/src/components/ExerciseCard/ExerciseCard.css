@@ -1,0 +1,36 @@
+.cardContainer {
+    width: 18%;
+    height: 45vh;
+    display: flex;
+    flex-direction: column;
+    min-width: 15rem;
+    min-height: 15rem;
+     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    margin: 20px;
+}
+
+.cardTop {
+    height: 58%;
+    position: relative;
+}
+
+.attImage {
+    height: 100%;
+    width: 100%;
+}
+
+.attCategory {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: var(--blue);
+    color: white;
+    border-radius: 15px;
+    padding: 4px 6px 4px 6px;
+}
+
+.cardBottom {
+    padding: 12px;
+}
+

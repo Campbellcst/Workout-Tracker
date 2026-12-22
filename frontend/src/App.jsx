@@ -14,4 +14,6 @@ function App() {
 
 export default App;
 
-// *******just installed react router, need to use it to set up routes when the links are called on, look in chatgpt history
+////https://fitbod.me/ and strong.app -- references
+//https://wger.de/en/software/features -- reference
+//wger.de/api/v2/ -- api

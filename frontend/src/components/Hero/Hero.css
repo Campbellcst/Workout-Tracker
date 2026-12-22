@@ -1,30 +1,34 @@
 .section1 {
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--grey);
-    color: var(--white);
-    gap: 30px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--grey);
+  color: var(--white);
+  gap: 30px;
 }
 
-.heroH1, .pullupH2 {
-    font-size: 5rem;
+.heroH1 {
+  font-size: 5rem;
+}
+
+.pullupH1 {
+  font-size: 7rem;
+  margin-bottom: 80px;
 }
 
 .heroH2 {
-    font-size: 2rem;
+  font-size: 2rem;
 }
 
 .pullupSection {
-    background-image: url("../../assets/pullup.jpg");
-    height: 100vh;
-    width: 100%;
-    background-position: top;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--white);
+  background-image: url("../../assets/pullup.jpg");
+  height: 100vh;
+  width: 100%;
+  background-position: top;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
 }
-

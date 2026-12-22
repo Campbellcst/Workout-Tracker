@@ -12,14 +12,17 @@ function Navbar() {
       </div>
 
       <div className="options">
-        <Link to="/" className="nav">
+        {/* <Link to="/workouts" className="nav">
           Workouts
-        </Link>
+        </Link> */}
         <Link to="/exercises" className="nav">
           Exercises
         </Link>
-        <Link to="/" className="nav">
+        {/* <Link to="/progress" className="nav">
           Progress
+        </Link> */}
+        <Link to="/log" className="nav">
+          Log
         </Link>
       </div>
       <div className="login">
@@ -33,4 +36,3 @@ function Navbar() {
 
 export default Navbar;
 
-//https://fitbod.me/ and strong.app for references

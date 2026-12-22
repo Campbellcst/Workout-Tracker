@@ -3,7 +3,7 @@ function Hero() {
   return (
     <>
       <div className="pullupSection">
-        <h1 className="pullupH2">START WORKING OUT NOW</h1>
+        <h1 className="pullupH1">Train. Log. Repeat.</h1>
       </div>
       <div className="section1">
         <h1 className="heroH1">
