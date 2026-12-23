@@ -22,6 +22,14 @@ function Exercises() {
     getExercises();
   }, []);
 
+  const equipmentList = [
+    ...new Set(exerciseList.map((exercise) => exercise.equipment)),
+  ];
+
+  const categoryList = [
+    ...new Set(exerciseList.map((exercise) => exercise.category)),
+  ];
+
   function handleClick() {
     let oldDisplayLimit = displayLimit;
     setDisplayLimit(oldDisplayLimit + 20);
@@ -29,24 +37,48 @@ function Exercises() {
 
   return (
     <>
-        <Navbar />
-      <div className="exerciseLayout">
-        {exerciseList.slice(0, displayLimit).map((exercise) => (
-          <ExerciseCard
-            key={exercise.id}
-            category={exercise.category}
-            name={exercise.name}
-            equipment={exercise.equipment}
-            target_muscle={exercise.target_muscle}
-            secondary_muscles={exercise.secondary_muscles.join(" - ")}
-          />
-        ))}
+      <Navbar />
 
-      <button className="seeMoreBtn" onClick={handleClick}>
-          See More
-        </button>  
+      <div className="exercisePgContainer">
+        <div className="filters">
+          <h1>Filters</h1>
+          <div className="equipmentFilter">
+            <h2>Equipment</h2>
+            {equipmentList.map((equipment) => (
+              <label key={equipment}>
+                <input type="checkbox" name="equipment" value={equipment} />
+                {equipment}
+              </label>
+            ))}
+          </div>
+          <div className="categoryFilter">
+            <h2>Category</h2>
+            {categoryList.map((equipment) => (
+              <label key={equipment}>
+                <input type="checkbox" name="equipment" value={equipment} />
+                {equipment}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div className="cardsLayout">
+          {exerciseList.slice(0, displayLimit).map((exercise) => (
+            <ExerciseCard
+              key={exercise.id}
+              category={exercise.category}
+              name={exercise.name}
+              equipment={exercise.equipment}
+              target_muscle={exercise.target_muscle}
+              secondary_muscles={exercise.secondary_muscles.join(" - ")}
+            />
+          ))}
+
+          <button className="seeMoreBtn" onClick={handleClick}>
+            See More
+          </button>
+        </div>
       </div>
-      
     </>
   );
 }

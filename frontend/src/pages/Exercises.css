@@ -1,12 +1,35 @@
-.exerciseLayout {
+.exercisePgContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.cardsLayout {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    justify-content:flex-start;
+    align-items: center;
     width: 100%;
     background-color: var(--color-background);
 }
 
+.filters {
+    background-color: red;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.equipmentFilter {
+    display: flex;
+    flex-direction: column;
+    background-color: yellow;
+}
+
+.categoryFilter {
+    display: flex;
+    flex-direction: column;
+    background-color: green;
+}
 
 .seeMoreBtn {
     display: block;
@@ -35,3 +58,4 @@
 .seeMoreBtn:active {
     transform: translateY(0);
 }
+
