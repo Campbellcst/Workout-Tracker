@@ -1,8 +1,8 @@
 .navbarContainer {
-  background-color: var(--white);
+  background-color: var(--black);
   display: flex;
   justify-content: space-between;
-  color: var(--black);
+  color: var(--white);
   font-family: "Times New Roman", Times, serif;
   padding: 10px 30px 10px 30px;
   position: sticky;
@@ -36,7 +36,7 @@
 
 a.nav {
   text-decoration: none;
-  color: var(--black);
+  color: var(--white);
   font-size: 1.5rem;
   font-weight: bold;
 }

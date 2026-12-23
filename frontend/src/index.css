@@ -3,6 +3,27 @@
   --blue: #306e8a;
   --grey: #1f2629;
   --black: #1a1a1a;
+
+    /* Main backgrounds */
+    --color-background: #0d1522;
+    --color-card: #192538;
+    --color-card-hover: #223249;
+
+    /* Text */
+    --color-text: #f1f4fa;
+    --color-text-secondary: #b4c0d0;
+
+    /* Primary accent */
+    --color-primary: #306e8a;
+    --color-primary-hover: #3c91b5;
+
+    /* Borders and dividers */
+    --color-border: #29394e;
+    --color-divider: #40536b;
+
+    /* Category badges */
+    --color-badge-background: #25465f;
+    --color-badge-text: #65bde5;
 }
 
 * {

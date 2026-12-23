@@ -42,11 +42,11 @@ function Exercises() {
           />
         ))}
 
-        
-      </div>
       <button className="seeMoreBtn" onClick={handleClick}>
           See More
-        </button>
+        </button>  
+      </div>
+      
     </>
   );
 }
