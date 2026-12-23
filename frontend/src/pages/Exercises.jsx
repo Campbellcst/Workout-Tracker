@@ -5,7 +5,10 @@ import Navbar from "../components/Navbar/Navbar";
 
 function Exercises() {
   const [exerciseList, setExerciseList] = useState([]);
+  //   const [filteredExerciseList, setFilteredExerciseList] = useState([]);
   const [displayLimit, setDisplayLimit] = useState(20);
+  const [equipmentFilters, setEquipmentFilters] = useState([]);
+  const [categoryFilters, setCategoryFilters] = useState([]);
 
   useEffect(() => {
     async function getExercises() {
@@ -35,6 +38,43 @@ function Exercises() {
     setDisplayLimit(oldDisplayLimit + 20);
   }
 
+  function handleEquipmentFilter(event) {
+    let updated;
+    if (equipmentFilters.includes(event.target.value)) {
+      updated = equipmentFilters.filter((item) => item !== event.target.value);
+    } else {
+      updated = [...equipmentFilters, event.target.value];
+    }
+    setEquipmentFilters(updated);
+    // console.log("equipment filters: " + updated);
+  }
+
+  function handleCategoryFilter(event) {
+    let updated;
+    if (categoryFilters.includes(event.target.value)) {
+      updated = categoryFilters.filter((item) => item !== event.target.value);
+    } else {
+      updated = [...categoryFilters, event.target.value];
+    }
+    setCategoryFilters(updated);
+    // console.log("category filters: " + updated);
+  }
+
+  //check that each object that is being copied over contains the category and equipment
+  // that is listed in the categoryfilters and equipment filters array
+
+  const filteredList = exerciseList.filter((exercise) => {
+  const matchesEquipment =
+    equipmentFilters.length === 0 ||
+    equipmentFilters.includes(exercise.equipment);
+
+  const matchesCategory =
+    categoryFilters.length === 0 ||
+    categoryFilters.includes(exercise.category);
+
+  return matchesEquipment && matchesCategory;
+});
+
   return (
     <>
       <Navbar />
@@ -46,7 +86,12 @@ function Exercises() {
             <h2>Equipment</h2>
             {equipmentList.map((equipment) => (
               <label key={equipment}>
-                <input type="checkbox" name="equipment" value={equipment} />
+                <input
+                  type="checkbox"
+                  name="equipment"
+                  value={equipment}
+                  onChange={handleEquipmentFilter}
+                />
                 {equipment}
               </label>
             ))}
@@ -55,7 +100,12 @@ function Exercises() {
             <h2>Category</h2>
             {categoryList.map((equipment) => (
               <label key={equipment}>
-                <input type="checkbox" name="equipment" value={equipment} />
+                <input
+                  type="checkbox"
+                  name="equipment"
+                  value={equipment}
+                  onChange={handleCategoryFilter}
+                />
                 {equipment}
               </label>
             ))}
@@ -63,7 +113,7 @@ function Exercises() {
         </div>
 
         <div className="cardsLayout">
-          {exerciseList.slice(0, displayLimit).map((exercise) => (
+          {filteredList.slice(0, displayLimit).map((exercise) => (
             <ExerciseCard
               key={exercise.id}
               category={exercise.category}
