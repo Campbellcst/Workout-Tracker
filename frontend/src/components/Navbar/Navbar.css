@@ -1,12 +1,13 @@
 .navbarContainer {
-  background-color: var(--black);
+  background-color: var(--color-primary);
   display: flex;
   justify-content: space-between;
   color: var(--white);
   font-family: "Times New Roman", Times, serif;
-  padding: 10px 30px 10px 30px;
+  padding: 0 30px 0 30px;
   position: sticky;
   top: 0;
+  z-index: 1;
 }
 
 .title {
@@ -17,20 +18,15 @@
   flex: 1;
   text-decoration: none;
   color: inherit;
+  margin-left: 20px;
 }
 
 .options {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 50px;
-  flex: 1;
-}
-
-.login {
-  display: flex;
-  align-items: center;
   justify-content: flex-end;
+  margin-right: 50px;
+  gap: 50px;
   flex: 1;
 }
 

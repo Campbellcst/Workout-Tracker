@@ -11,8 +11,8 @@ const pool = require("../pool.js");
 // 	external_id VARCHAR NOT NULL
 // )
 
-async function getExercisesQuery() {
-  const result = await pool.query("SELECT * FROM exercises ORDER BY id");
+async function getExercisesQuery(search) {
+  const result = await pool.query(`SELECT * FROM exercises WHERE name ILIKE $1 ORDER BY id`, [`%${search}%`]);
   return result.rows;
 }
 
@@ -21,6 +21,11 @@ async function getExerciseQuery(exercise_id) {
     exercise_id,
   ]);
   return rows;
+}
+
+async function searchExercises(search) {
+  const result = await pool.query(`SELECT * FROM exercises WHERE name ILIKE $1`, [`%${search}%`]
+);
 }
 
 async function addExerciseQuery(name, category, target_muscle, secondary_muscles, equipment, instructions, external_id, created_by) {

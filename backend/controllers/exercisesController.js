@@ -1,14 +1,15 @@
 const db = require("../queries/exercisesQueries.js");
 
+
 async function getExercises(req, res) {
     try {
-        const exercises = await db.getExercisesQuery();
+        const { search } = req.query;
+        const exercises = await db.getExercisesQuery(search);
         res.json(exercises);
     } catch(err) {
         console.error(err);
         res.status(500).json( { error: "Error getting exercises" })
     }
-    
 }
 
 async function getExercise(req, res) {

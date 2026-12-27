@@ -1,7 +1,7 @@
 // const { router } = require("express");
 // const router = Router();
 // or ^^^^^
-const express = require("express"); 
+const express = require("express");
 const router = express.Router();
 const controller = require("../controllers/exercisesController.js");
 

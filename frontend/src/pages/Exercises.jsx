@@ -5,25 +5,32 @@ import Navbar from "../components/Navbar/Navbar";
 
 function Exercises() {
   const [exerciseList, setExerciseList] = useState([]);
-  //   const [filteredExerciseList, setFilteredExerciseList] = useState([]);
   const [displayLimit, setDisplayLimit] = useState(20);
   const [equipmentFilters, setEquipmentFilters] = useState([]);
   const [categoryFilters, setCategoryFilters] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     async function getExercises() {
       try {
-        const response = await fetch("http://localhost:3000/exercises");
-        const exercise = await response.json();
+        const params = new URLSearchParams({ search: search });
+        console.log(params);
+        const response = await fetch(
+          `http://localhost:3000/exercises?${params}`,
+        );
 
+        if (!response.ok) {
+          throw new Error(`HTTP Error: ${response.status}`);
+        }
+        const exercise = await response.json();
         setExerciseList(exercise);
-      } catch (error) {
-        console.error("Error fetching exercise:", error);
+      } catch (err) {
+        console.error("Error fetching exercise:", err);
       }
     }
 
     getExercises();
-  }, []);
+  }, [search]);
 
   const equipmentList = [
     ...new Set(exerciseList.map((exercise) => exercise.equipment)),
@@ -46,7 +53,6 @@ function Exercises() {
       updated = [...equipmentFilters, event.target.value];
     }
     setEquipmentFilters(updated);
-    // console.log("equipment filters: " + updated);
   }
 
   function handleCategoryFilter(event) {
@@ -57,31 +63,33 @@ function Exercises() {
       updated = [...categoryFilters, event.target.value];
     }
     setCategoryFilters(updated);
-    // console.log("category filters: " + updated);
   }
 
-  //check that each object that is being copied over contains the category and equipment
-  // that is listed in the categoryfilters and equipment filters array
+  let filteredList = exerciseList.filter((exercise) => {
+    const matchesEquipment =
+      equipmentFilters.length === 0 ||
+      equipmentFilters.includes(exercise.equipment);
 
-  const filteredList = exerciseList.filter((exercise) => {
-  const matchesEquipment =
-    equipmentFilters.length === 0 ||
-    equipmentFilters.includes(exercise.equipment);
+    const matchesCategory =
+      categoryFilters.length === 0 ||
+      categoryFilters.includes(exercise.category);
 
-  const matchesCategory =
-    categoryFilters.length === 0 ||
-    categoryFilters.includes(exercise.category);
+    return matchesEquipment && matchesCategory;
+  });
 
-  return matchesEquipment && matchesCategory;
-});
+  function handleSearch(event) {
+    const query = event.target.value;
+    setSearch(query);
+  }
 
   return (
     <>
       <Navbar />
 
       <div className="exercisePgContainer">
-        <div className="filters">
+        <div className="filterSection">
           <h1>Filters</h1>
+          <input type="button" value="Add Exercise" />
           <div className="equipmentFilter">
             <h2>Equipment</h2>
             {equipmentList.map((equipment) => (
@@ -98,21 +106,33 @@ function Exercises() {
           </div>
           <div className="categoryFilter">
             <h2>Category</h2>
-            {categoryList.map((equipment) => (
-              <label key={equipment}>
+            {categoryList.map((category) => (
+              <label key={category}>
                 <input
                   type="checkbox"
-                  name="equipment"
-                  value={equipment}
+                  category
+                  name="category"
+                  value={category}
                   onChange={handleCategoryFilter}
                 />
-                {equipment}
+                {category}
               </label>
             ))}
           </div>
         </div>
 
-        <div className="cardsLayout">
+        <div className="cardsSection">
+          <div className="exerciseSearch">
+            <label htmlFor="exercise-search">Search Exercises:</label>
+            <input
+              type="text"
+              id="exercise-search"
+              name="search"
+              value={search}
+              onChange={handleSearch}
+              placeholder="e.g., Bench Press"
+            />
+          </div>
           {filteredList.slice(0, displayLimit).map((exercise) => (
             <ExerciseCard
               key={exercise.id}
@@ -123,7 +143,6 @@ function Exercises() {
               secondary_muscles={exercise.secondary_muscles.join(" - ")}
             />
           ))}
-
           <button className="seeMoreBtn" onClick={handleClick}>
             See More
           </button>

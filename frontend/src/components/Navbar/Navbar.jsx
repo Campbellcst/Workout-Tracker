@@ -24,9 +24,7 @@ function Navbar() {
         </Link> */}
         <Link to="/log" className="nav">
           Log
-        </Link>
-      </div>
-      <div className="login">
+        </Link>{" "}
         <Link to="/" className="nav">
           Login
         </Link>

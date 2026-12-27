@@ -4,8 +4,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: var(--grey);
-  color: var(--white);
+  background-color: var(--color-background);
+  color: var(--color-text);
   gap: 30px;
 }
 
@@ -30,5 +30,5 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  color: var(--white);
+  color: var(--color-text);
 }

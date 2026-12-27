@@ -26,6 +26,8 @@
     --color-badge-text: #65bde5;
 }
 
-* {
-  margin: 0;
+html, body, #root {
+    margin: 0;
+    background-color: var(--color-background);
 }
+
