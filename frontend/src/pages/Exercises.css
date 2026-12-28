@@ -34,6 +34,7 @@
   border: 1px solid var(--color-border);
   border-radius: 10px;
   max-height: 400px;
+  min-height: 200px;
   overflow-y: auto;
 }
 
@@ -45,6 +46,7 @@
   border: 1px solid var(--color-border);
   border-radius: 10px;
   max-height: 400px;
+  min-height: 200px;
   overflow-y: auto;
 }
 
@@ -116,4 +118,24 @@
 
 .seeMoreBtn:active {
   transform: translateY(0);
+}
+
+.addExerciseForm {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  width: 500px;
+  background-color: var(--color-card);
+  padding: 30px;
+  border-radius: 15px;
+  gap: 10px;
+  margin-bottom: 50px;
+}
+
+.addExerciseForm > * {
+  width: 100px;
+}
+
+.addExerciseForm >:last-child {
+  width: 100%;
 }
