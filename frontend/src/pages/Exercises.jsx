@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import ExerciseCard from "../components/ExerciseCard/ExerciseCard";
 import "./Exercises.css";
 import Navbar from "../components/Navbar/Navbar";
+import AddExercise from "../components/ExerciseCard/AddExercise/AddExercise";
 
 function Exercises() {
   const [exerciseList, setExerciseList] = useState([]);
@@ -140,12 +141,12 @@ function Exercises() {
       if (!response.ok) {
         throw new Error("adding exercise failed");
       }
+      alert("Exercise Added!")
     } catch (err) {
       console.error(err);
     }
   }
 
-  //set each varaible using state then prevent default on submit and instead use a fetch setting method to post to add item
   return (
     <>
       <Navbar />
@@ -209,81 +210,17 @@ function Exercises() {
           <button className="seeMoreBtn" onClick={handleSeeMore}>
             See More
           </button>
-
-          <div className="addContainer">
-            <form className="addExerciseForm" onSubmit={handleSubmit}>
-              <label htmlFor="name">Name:</label>
-              <input
-                type="text"
-                name="name"
-                value={name}
-                onChange={setExerciseFields}
-                id="name"
-                required
-              />
-
-              <label htmlFor="category">Category:</label>
-              <input
-                type="text"
-                name="category"
-                value={category}
-                onChange={setExerciseFields}
-                id="category"
-                required
-              />
-
-              <label htmlFor="target_muscle">Target Muscle:</label>
-              <input
-                type="text"
-                name="target_muscle"
-                value={target_muscle}
-                onChange={setExerciseFields}
-                id="target_muscle"
-                required
-              />
-
-              <label htmlFor="secondary_muscle">Secondary Muscles:</label>
-              <input
-                type="text"
-                name="secondary_muscle"
-                value={secondary_muscle}
-                onChange={setExerciseFields}
-                id="secondary_muscle"
-                required
-              />
-
-              <label htmlFor="equipment">Equipment:</label>
-              <input
-                type="text"
-                name="equipment"
-                value={equipment}
-                onChange={setExerciseFields}
-                id="equipment"
-                required
-              />
-
-              <label htmlFor="instructions">Instructions:</label>
-              <textarea
-                name="instructions"
-                value={instructions}
-                onChange={setExerciseFields}
-                id="instructions"
-                rows="5"
-                required
-              />
-
-              <label htmlFor="external_id">External ID:</label>
-              <input
-                type="text"
-                name="external_id"
-                value={external_id}
-                onChange={setExerciseFields}
-                id="external_id"
-                required
-              />
-              <input type="submit" />
-            </form>
-          </div>
+          <AddExercise
+            handleSubmit={handleSubmit}
+            setExerciseFields={setExerciseFields}
+            name={name}
+            category={category}
+            target_muscle={target_muscle}
+            secondary_muscle={secondary_muscle}
+            equipment={equipment}
+            instructions={instructions}
+            external_id={external_id}
+          />
         </div>
       </div>
     </>
