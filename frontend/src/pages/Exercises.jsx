@@ -10,6 +10,7 @@ function Exercises() {
   const [equipmentFilters, setEquipmentFilters] = useState([]);
   const [categoryFilters, setCategoryFilters] = useState([]);
   const [search, setSearch] = useState("");
+  const [showModal, setShowModal] = useState(false);
 
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
@@ -141,7 +142,7 @@ function Exercises() {
       if (!response.ok) {
         throw new Error("adding exercise failed");
       }
-      alert("Exercise Added!")
+      alert("Exercise Added!");
     } catch (err) {
       console.error(err);
     }
@@ -154,7 +155,11 @@ function Exercises() {
       <div className="exercisePgContainer">
         <div className="filterSection">
           <h1>Filters</h1>
-          <input type="button" value="Add Exercise" />
+          <input
+            type="button"
+            value="Add Exercise"
+            onClick={() => setShowModal(true)}
+          />
           <div className="equipmentFilter">
             <h2>Equipment</h2>
             {equipmentList.map((equipment) => (
@@ -210,17 +215,23 @@ function Exercises() {
           <button className="seeMoreBtn" onClick={handleSeeMore}>
             See More
           </button>
-          <AddExercise
-            handleSubmit={handleSubmit}
-            setExerciseFields={setExerciseFields}
-            name={name}
-            category={category}
-            target_muscle={target_muscle}
-            secondary_muscle={secondary_muscle}
-            equipment={equipment}
-            instructions={instructions}
-            external_id={external_id}
-          />
+          {showModal && (
+            <>
+              <AddExercise
+                handleSubmit={handleSubmit}
+                setExerciseFields={setExerciseFields}
+                setShowModal={setShowModal}
+                name={name}
+                category={category}
+                target_muscle={target_muscle}
+                secondary_muscle={secondary_muscle}
+                equipment={equipment}
+                instructions={instructions}
+                external_id={external_id}
+              />
+              
+            </>
+          )}
         </div>
       </div>
     </>

@@ -1,0 +1,37 @@
+.addExerciseForm {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  width: 500px;
+  background-color: var(--color-card);
+  padding: 30px;
+  border-radius: 15px;
+  gap: 10px;
+  margin-bottom: 50px;
+}
+
+.addExerciseForm > * {
+  width: 100px;
+}
+
+.addExerciseForm >:last-child {
+  width: 100%;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  width: 600px;
+  max-width: 90%;
+  background: var(--color-card);
+  padding: 30px;
+  border-radius: 12px;
+}
