@@ -13,7 +13,7 @@
   align-items: center;
   width: 80%;
   background-color: var(--color-background);
-  color: var(--color-text);
+  color: var(--color-text-secondary);
 }
 
 .filterSection {
@@ -22,7 +22,7 @@
   flex-direction: column;
   gap: 30px;
   width: 20%;
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   margin-left: 30px;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .exerciseSearch label {
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   font-size: 14px;
   font-weight: 600;
 }
@@ -119,4 +119,3 @@
 .seeMoreBtn:active {
   transform: translateY(0);
 }
-

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import ExerciseCard from "../components/ExerciseCard/ExerciseCard";
 import "./Exercises.css";
 import Navbar from "../components/Navbar/Navbar";
-import AddExercise from "../components/ExerciseCard/AddExercise/AddExercise";
+import AddExercise from "../components/AddExercise/AddExercise";
 
 function Exercises() {
   const [exerciseList, setExerciseList] = useState([]);
