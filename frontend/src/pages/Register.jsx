@@ -8,19 +8,40 @@ function Register() {
 
   function handleUsername(e) {
     setUsername(e.target.value);
-    console.log(username);
   }
 
   function handlePassword(e) {
     setPassword(e.target.value);
-    console.log(password);
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:3000/login/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: username,
+          user_password: password,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error("Failed to register user");
+      }
+      alert("User Registered!");
+    } catch (err) {
+      console.error(err);
+    }
   }
 
   return (
     <>
       <Navbar />
       <div className="loginPageContainer">
-        <form className="loginContainer">
+        <form className="loginContainer" onSubmit={handleSubmit}>
           <h1>Register</h1>
           <label htmlFor="username">Username:</label>
           <input
