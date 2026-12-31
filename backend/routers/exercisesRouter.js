@@ -5,10 +5,20 @@ const express = require("express");
 const router = express.Router();
 const controller = require("../controllers/exercisesController.js");
 
+function requireAuth(req, res, next) {
+    if (!req.session.userId) {
+        return res.status(401).json({
+            message: "You must be logged in"
+        });
+    }
+
+    next();
+}
+
 router.get("/", controller.getExercises);
 router.get("/:id", controller.getExercise);
-router.post("/:created_by", controller.addExercise);
-router.put("/:id", controller.updateExercise);
-router.delete("/:id", controller.deleteExercise);
+router.post("/:created_by", requireAuth, controller.addExercise);
+// router.put("/:id", controller.updateExercise);
+// router.delete("/:id", controller.deleteExercise);
 
 module.exports = router;

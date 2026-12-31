@@ -9,37 +9,61 @@ function Login() {
 
   function handleUsername(e) {
     setUsername(e.target.value);
-    console.log(username);
   }
 
   function handlePassword(e) {
     setPassword(e.target.value);
-    console.log(password);
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    try {
+      const response = await fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ username: username, user_password: password }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Login failed");
+      }
+
+    } catch (err) {
+      console.log(err);
+    }
   }
 
   return (
     <>
       <Navbar />
       <div className="loginPageContainer">
-        <form className="loginContainer">
+        <form className="loginContainer" onSubmit={handleSubmit}>
           <h1>Login</h1>
           <label htmlFor="username">Username:</label>
           <input
             type="text"
             name="username"
+            id="username"
             value={username}
             onChange={handleUsername}
           />
           <label htmlFor="password">Password: </label>
           <input
-            type="text"
+            type="password"
             name="password"
+            id="password"
             value={password}
             onChange={handlePassword}
           />
           <input type="submit" value="login" />
           <p>No account?</p>
-          <Link to="/login/register" className="register">Register</Link>
+          <Link to="/login/register" className="register">
+            Register
+          </Link>
         </form>
       </div>
     </>
