@@ -126,6 +126,7 @@ function Exercises() {
     try {
       const response = await fetch("http://localhost:3000/exercises/1", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
         },

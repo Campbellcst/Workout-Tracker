@@ -37,7 +37,7 @@ async function addExercise(req, res) {
       instructions,
       external_id,
     } = req.body;
-    const created_by = req.params.created_by;
+    const created_by = req.session.userId;
     if (!name) {
       res.status(400).json({ Error: "All fields are required" });
     }

@@ -1,35 +1,38 @@
 const db = require("../queries/userQueries.js");
+const bcrypt = require("bcryptjs");
 
 async function login(req, res) {
-  const { username, user_password } = req.body;
+  try {
+    const { username, user_password } = req.body;
 
-  const user = await db.getUserByUsername(username);
-  if (!user) {
-    return res.status(401).json({
-      message: "Invalid username or password",
+    const user = await db.getUserByUsername(username);
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid username or password",
+      });
+    }
+
+    const validPassword = await bcrypt.compare(
+      user_password,
+      user.user_password,
+    );
+
+    if (!validPassword) {
+      return res.status(401).json({
+        message: "Invalid username or password",
+      });
+    }
+
+    // Create session
+    req.session.userId = user.id;
+    console.log(req.session)
+    res.json({
+      message: "Login successful",
     });
+
+  } catch (err) {
+    console.error(err);
   }
-
-  // Compare submitted password with stored hash
-  // const validPassword = await bcrypt.compare(
-  //     password,
-  //     user.user_password
-  // );
-  
-  const validPassword = user.user_password === user_password;
-
-  if (!validPassword) {
-    return res.status(401).json({
-      message: "Invalid username or password",
-    });
-  }
-
-  // Create session
-  req.session.userId = user.id;
-
-  res.json({
-    message: "Login successful",
-  });
 }
 
 async function logout(req, res) {
@@ -47,6 +50,7 @@ async function logout(req, res) {
     });
   });
 }
+
 async function getUsers(req, res) {
   try {
     const response = await db.getUsersQuery();
@@ -68,13 +72,13 @@ async function getUser(req, res) {
 }
 
 async function addUser(req, res) {
-  const { username, user_password } = req.body;
-
   try {
-    const response = await db.addUserQuery(username, user_password);
+    const { username, user_password } = req.body;
+    const hashedPassword = await bcrypt.hash(user_password, 10);
+    const response = await db.addUserQuery(username, hashedPassword);
     res.json(response);
   } catch (err) {
-    console.log(err);
+    console.error(err);
   }
 }
 

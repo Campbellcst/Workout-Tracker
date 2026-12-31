@@ -6,7 +6,12 @@ const router = express.Router();
 const controller = require("../controllers/exercisesController.js");
 
 function requireAuth(req, res, next) {
+    console.log("Session ID:", req.sessionID);
+    console.log("Session data:", req.session);
+    console.log("User ID:", req.session.userId);
+    
     if (!req.session.userId) {
+        console.error("You must be logged in")
         return res.status(401).json({
             message: "You must be logged in"
         });

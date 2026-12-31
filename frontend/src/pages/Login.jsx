@@ -29,9 +29,10 @@ function Login() {
       });
 
       if (!response.ok) {
+        alert("Login failed")
         throw new Error("Login failed");
       }
-
+      alert("Login Successful!")
     } catch (err) {
       console.log(err);
     }
