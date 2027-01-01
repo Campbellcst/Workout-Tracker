@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import ExerciseCard from "../components/ExerciseCard/ExerciseCard";
+import ExerciseCard from "../../components/ExerciseCard/ExerciseCard";
 import "./Exercises.css";
-import Navbar from "../components/Navbar/Navbar";
-import AddExercise from "../components/AddExercise/AddExercise";
+import Navbar from "../../components/Navbar/Navbar";
+import AddExercise from "../../components/AddExercise/AddExercise";
 
 function Exercises() {
   const [exerciseList, setExerciseList] = useState([]);
@@ -230,7 +230,6 @@ function Exercises() {
                 instructions={instructions}
                 external_id={external_id}
               />
-              
             </>
           )}
         </div>

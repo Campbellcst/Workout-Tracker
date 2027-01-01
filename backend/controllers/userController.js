@@ -25,7 +25,6 @@ async function login(req, res) {
 
     // Create session
     req.session.userId = user.id;
-    console.log(req.session)
     res.json({
       message: "Login successful",
     });
@@ -56,7 +55,7 @@ async function getUsers(req, res) {
     const response = await db.getUsersQuery();
     res.json(response);
   } catch (err) {
-    console.log(err);
+    console.error(err);
   }
 }
 
@@ -67,7 +66,7 @@ async function getUser(req, res) {
     const response = await db.getUserQuery(username, user_password);
     res.json(response);
   } catch (err) {
-    console.log(err);
+    console.error(err);
   }
 }
 
@@ -82,12 +81,26 @@ async function addUser(req, res) {
   }
 }
 
+async function getAuthStatus(req, res) {  
+  if (!req.session.userId) {
+        return res.json({
+            isLoggedIn: false
+        });
+    }
+
+    res.json({
+        isLoggedIn: true,
+        userId: req.session.userId
+    });
+}
+
 module.exports = {
   login,
   logout,
   getUsers,
   getUser,
   addUser,
+  getAuthStatus,
 };
 
 //LOOK IN LAST CHAT TO SEE HOW TO SET UP AUTHENTICATION WITH SESSIONS

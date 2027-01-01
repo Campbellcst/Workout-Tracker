@@ -15,6 +15,7 @@ function requireAuth(req, res, next) {
 }
 
 router.get("/", controller.getUsers);
+router.get("/status", controller.getAuthStatus);
 router.post("/", controller.login);
 router.post("/logout", controller.logout);
 router.post("/register", controller.addUser);

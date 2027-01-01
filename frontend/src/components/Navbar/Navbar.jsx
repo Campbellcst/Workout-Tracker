@@ -1,8 +1,12 @@
 import "./Navbar.css";
 import logo from "../../assets/dumbbell.svg";
 import { Link } from "react-router";
+// import { useState } from "react";
 
 function Navbar() {
+
+  // const [isLoggedIn, setIsLoggedIn] = useState("false");
+
   return (
     <div className="navbarContainer">
       <div className="title">

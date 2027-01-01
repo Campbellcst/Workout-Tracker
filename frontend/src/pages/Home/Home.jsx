@@ -1,16 +1,16 @@
-import "./Hero.css";
-function Hero() {
+import "./Home.css";
+function Home() {
   return (
     <>
       <div className="pullupSection">
         <h1 className="pullupH1">Train. Log. Repeat.</h1>
       </div>
       <div className="section1">
-        <h1 className="heroH1">
+        <h1 className="homeH1">
           Think less. <br />
           Lift more.
         </h1>
-        <h2 className="heroH2">
+        <h2 className="homeH2">
           RepLog is a simple, intuitive workout tracking experience.
         </h2>
         <p>
@@ -22,4 +22,4 @@ function Hero() {
   );
 }
 
-export default Hero;
+export default Home;

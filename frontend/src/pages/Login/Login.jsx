@@ -1,8 +1,9 @@
-import Navbar from "../components/Navbar/Navbar";
+import Navbar from "../../components/Navbar/Navbar";
 import "./Login.css";
 import { useState } from "react";
+import { Link } from "react-router";
 
-function Register() {
+function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -18,22 +19,22 @@ function Register() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/login/register", {
+      const response = await fetch("http://localhost:3000/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          username: username,
-          user_password: password,
-        }),
+        credentials: "include",
+        body: JSON.stringify({ username: username, user_password: password }),
       });
+
       if (!response.ok) {
-        throw new Error("Failed to register user");
+        alert("Login failed");
+        throw new Error("Login failed");
       }
-      alert("User Registered!");
+      alert("Login Successful!");
     } catch (err) {
-      console.error(err);
+      console.log(err);
     }
   }
 
@@ -42,26 +43,32 @@ function Register() {
       <Navbar />
       <div className="loginPageContainer">
         <form className="loginContainer" onSubmit={handleSubmit}>
-          <h1>Register</h1>
+          <h1>Login</h1>
           <label htmlFor="username">Username:</label>
           <input
             type="text"
             name="username"
+            id="username"
             value={username}
             onChange={handleUsername}
           />
           <label htmlFor="password">Password: </label>
           <input
-            type="text"
+            type="password"
             name="password"
+            id="password"
             value={password}
             onChange={handlePassword}
           />
-          <input type="submit" value="Create Account" />
+          <input type="submit" value="login" />
+          <p>No account?</p>
+          <Link to="/login/register" className="register">
+            Register
+          </Link>
         </form>
       </div>
     </>
   );
 }
 
-export default Register;
+export default Login;
