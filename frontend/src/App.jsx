@@ -1,13 +1,13 @@
 // import { useState } from 'react'
 import "./index.css";
 import Navbar from "./components/Navbar/Navbar";
-import Home from "./pages/Home/Home";
+import { Outlet } from "react-router";
 
 function App() {
   return (
     <>
       <Navbar />
-      <Home />
+      <Outlet />
     </>
   );
 }

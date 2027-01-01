@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import ExerciseCard from "../../components/ExerciseCard/ExerciseCard";
 import "./Exercises.css";
-import Navbar from "../../components/Navbar/Navbar";
 import AddExercise from "../../components/AddExercise/AddExercise";
 
 function Exercises() {
@@ -151,7 +150,6 @@ function Exercises() {
 
   return (
     <>
-      <Navbar />
 
       <div className="exercisePgContainer">
         <div className="filterSection">

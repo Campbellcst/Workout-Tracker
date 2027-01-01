@@ -1,4 +1,3 @@
-import Navbar from "../../components/Navbar/Navbar";
 import "./Login.css";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -40,7 +39,6 @@ function Login() {
 
   return (
     <>
-      <Navbar />
       <div className="loginPageContainer">
         <form className="loginContainer" onSubmit={handleSubmit}>
           <h1>Login</h1>

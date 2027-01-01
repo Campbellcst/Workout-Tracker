@@ -1,4 +1,3 @@
-import Navbar from "../../components/Navbar/Navbar";
 import "./Login.css";
 import { useState } from "react";
 
@@ -39,7 +38,6 @@ function Register() {
 
   return (
     <>
-      <Navbar />
       <div className="loginPageContainer">
         <form className="loginContainer" onSubmit={handleSubmit}>
           <h1>Register</h1>
