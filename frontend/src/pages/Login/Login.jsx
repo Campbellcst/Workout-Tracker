@@ -1,8 +1,12 @@
 import "./Login.css";
 import { useState } from "react";
 import { Link } from "react-router";
+import { useOutletContext } from "react-router";
 
 function Login() {
+  const { setIsLoggedIn } = useOutletContext();
+
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -32,6 +36,7 @@ function Login() {
         throw new Error("Login failed");
       }
       alert("Login Successful!");
+      setIsLoggedIn(true)
     } catch (err) {
       console.log(err);
     }

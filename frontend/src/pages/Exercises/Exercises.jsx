@@ -123,7 +123,7 @@ function Exercises() {
     // console.log(name, category, target_muscle, secondary_muscle, equipment, instructions, external_id);
 
     try {
-      const response = await fetch("http://localhost:3000/exercises/1", {
+      const response = await fetch("http://localhost:3000/exercises", {
         method: "POST",
         credentials: "include",
         headers: {

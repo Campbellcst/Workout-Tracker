@@ -3,9 +3,26 @@ import logo from "../../assets/dumbbell.svg";
 import { Link } from "react-router";
 // import { useState } from "react";
 
-function Navbar() {
+function Navbar({ isLoggedIn, setIsLoggedIn }) {
+  
+  async function handleLogout() {
+    try {
+      const response = await fetch("http://localhost:3000/login/logout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include"
+      });
+      if (!response.ok) {
+        throw new Error("Logout failed");
+      }
+      setIsLoggedIn(false);
+    } catch (err) {
+      console.error("There was an error logging out: ", err);
+    }
+  }
 
-  // const [isLoggedIn, setIsLoggedIn] = useState("false");
 
   return (
     <div className="navbarContainer">
@@ -29,9 +46,16 @@ function Navbar() {
         <Link to="/log" className="nav">
           Log
         </Link>{" "}
-        <Link to="/login" className="nav">
-          Login
-        </Link>
+        {isLoggedIn === false && (
+          <Link to="/login" className="nav">
+            Login
+          </Link>
+        )}
+        {isLoggedIn === true && (
+          <Link to="/login" className="nav" onClick={handleLogout}>
+            Logout
+          </Link>
+        )}
       </div>
     </div>
   );

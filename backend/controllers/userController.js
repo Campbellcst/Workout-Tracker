@@ -35,6 +35,13 @@ async function login(req, res) {
 }
 
 async function logout(req, res) {
+  if (!req.session.userId) {
+    console.log("You must be logged in to log out")
+    return res.status(401).json({
+        message: "You must be logged in to log out",
+      });
+  }
+  
   req.session.destroy((err) => {
     if (err) {
       return res.status(500).json({

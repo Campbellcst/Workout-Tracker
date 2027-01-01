@@ -22,7 +22,7 @@ function requireAuth(req, res, next) {
 
 router.get("/", controller.getExercises);
 router.get("/:id", controller.getExercise);
-router.post("/:created_by", requireAuth, controller.addExercise);
+router.post("/", requireAuth, controller.addExercise);
 // router.put("/:id", controller.updateExercise);
 // router.delete("/:id", controller.deleteExercise);
 
