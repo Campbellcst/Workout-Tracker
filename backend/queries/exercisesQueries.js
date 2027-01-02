@@ -11,8 +11,8 @@ const pool = require("../pool.js");
 // 	external_id VARCHAR NOT NULL
 // )
 
-async function getExercisesQuery(search) {
-  const result = await pool.query(`SELECT * FROM exercises WHERE name ILIKE $1 ORDER BY id desc`, [`%${search}%`]);
+async function getExercisesQuery(search, userId) {
+  const result = await pool.query(`SELECT * FROM exercises WHERE name ILIKE $1 AND (created_by = $2 OR created_by IS NULL) ORDER BY created_by`, [`%${search}%`, userId]);
   return result.rows;
 }
 

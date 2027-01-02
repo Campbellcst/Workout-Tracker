@@ -28,7 +28,10 @@ function Exercises() {
       try {
         const params = new URLSearchParams({ search: search });
         const response = await fetch(
-          `http://localhost:3000/exercises?${params}`,
+          `http://localhost:3000/exercises?${params}`, {
+            method: "GET",
+            credentials: "include"
+          }
         );
 
         if (!response.ok) {

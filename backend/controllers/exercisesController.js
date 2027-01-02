@@ -3,7 +3,8 @@ const db = require("../queries/exercisesQueries.js");
 async function getExercises(req, res) {
   try {
     const { search } = req.query;
-    const exercises = await db.getExercisesQuery(search);
+    const userId = req.session.userId;
+    const exercises = await db.getExercisesQuery(search, userId);
     res.json(exercises);
   } catch (err) {
     console.error(err);
