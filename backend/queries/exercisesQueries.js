@@ -12,7 +12,7 @@ const pool = require("../pool.js");
 // )
 
 async function getExercisesQuery(search) {
-  const result = await pool.query(`SELECT * FROM exercises WHERE name ILIKE $1 ORDER BY id`, [`%${search}%`]);
+  const result = await pool.query(`SELECT * FROM exercises WHERE name ILIKE $1 ORDER BY id desc`, [`%${search}%`]);
   return result.rows;
 }
 
@@ -28,11 +28,11 @@ async function searchExercises(search) {
 );
 }
 
-async function addExerciseQuery(name, category, target_muscle, secondary_muscles, equipment, instructions, external_id, created_by) {
+async function addExerciseQuery(name, category, target_muscle, secondary_muscles, equipment, instructions, created_by) {
   const { rows } = await pool.query(
-        `INSERT INTO exercises (name, category, target_muscle, secondary_muscles, equipment, instructions, external_id, created_by)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *`,
-        [name, category, target_muscle, secondary_muscles, equipment, instructions, external_id, created_by]
+        `INSERT INTO exercises (name, category, target_muscle, secondary_muscles, equipment, instructions, created_by)
+        VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+        [name, category, target_muscle, secondary_muscles, equipment, instructions, created_by]
   );
   return rows;
 }

@@ -47,6 +47,10 @@ function Register() {
             name="username"
             value={username}
             onChange={handleUsername}
+            minLength={3}
+            maxLength={20}
+            pattern="[A-Za-z0-9_]+"
+            required
           />
           <label htmlFor="password">Password: </label>
           <input
@@ -54,6 +58,8 @@ function Register() {
             name="password"
             value={password}
             onChange={handlePassword}
+            minLength={8}
+            required
           />
           <input type="submit" value="Create Account" />
         </form>

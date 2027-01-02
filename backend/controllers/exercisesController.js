@@ -48,7 +48,6 @@ async function addExercise(req, res) {
       secondary_muscles,
       equipment,
       instructions,
-      external_id,
       created_by,
     );
     res.json(exercise);

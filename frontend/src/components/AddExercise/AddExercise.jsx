@@ -10,7 +10,6 @@ function AddExercise({
   secondary_muscle,
   equipment,
   instructions,
-  external_id,
 }) {
   return (
     <div className="modalOverlay">
@@ -76,15 +75,7 @@ function AddExercise({
             required
           />
 
-          <label htmlFor="external_id">External ID:</label>
-          <input
-            type="text"
-            name="external_id"
-            value={external_id}
-            onChange={setExerciseFields}
-            id="external_id"
-            required
-          />
+          
           <input type="submit" />
           <button
                 className="seeMoreBtn"

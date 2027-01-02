@@ -5,12 +5,14 @@ import { Outlet } from "react-router";
 import { useState } from "react";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [username, setUsername] = useState("");
+  
 
   return (
     <>
-      <Navbar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn}/>
-      <Outlet context={{isLoggedIn, setIsLoggedIn}}/>
+      <Navbar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} username={username}/>
+      <Outlet context={{isLoggedIn, setIsLoggedIn, username, setUsername}}/>
     </>
   );
 }

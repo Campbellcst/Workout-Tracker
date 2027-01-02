@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import ExerciseCard from "../../components/ExerciseCard/ExerciseCard";
 import "./Exercises.css";
 import AddExercise from "../../components/AddExercise/AddExercise";
+import { useOutletContext } from "react-router";
 
 function Exercises() {
   const [exerciseList, setExerciseList] = useState([]);
@@ -10,6 +11,7 @@ function Exercises() {
   const [categoryFilters, setCategoryFilters] = useState([]);
   const [search, setSearch] = useState("");
   const [showModal, setShowModal] = useState(false);
+  const [addExerciseResponse, setAddExerciseResponse] = useState("");
 
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
@@ -18,6 +20,8 @@ function Exercises() {
   const [equipment, setEquipment] = useState("");
   const [instructions, setInstructions] = useState("");
   const [external_id, setExternalId] = useState("");
+
+  const { isLoggedIn } = useOutletContext();
 
   useEffect(() => {
     async function getExercises() {
@@ -38,7 +42,7 @@ function Exercises() {
     }
 
     getExercises();
-  }, [search]);
+  }, [search, addExerciseResponse]);
 
   const equipmentList = [
     ...new Set(exerciseList.map((exercise) => exercise.equipment)),
@@ -123,7 +127,7 @@ function Exercises() {
     // console.log(name, category, target_muscle, secondary_muscle, equipment, instructions, external_id);
 
     try {
-      const response = await fetch("http://localhost:3000/exercises", {
+      setAddExerciseResponse(await fetch("http://localhost:3000/exercises", {
         method: "POST",
         credentials: "include",
         headers: {
@@ -138,8 +142,8 @@ function Exercises() {
           instructions: instructions,
           external_id: external_id,
         }),
-      });
-      if (!response.ok) {
+      }));
+      if (!addExerciseResponse.ok) {
         throw new Error("adding exercise failed");
       }
       alert("Exercise Added!");
@@ -150,14 +154,19 @@ function Exercises() {
 
   return (
     <>
-
       <div className="exercisePgContainer">
         <div className="filterSection">
           <h1>Filters</h1>
           <input
             type="button"
             value="Add Exercise"
-            onClick={() => setShowModal(true)}
+            onClick={() => {
+              if (isLoggedIn) {
+                setShowModal(true);
+              } else {
+                alert("You must be logged in to add an exercise");
+              }
+            }}
           />
           <div className="equipmentFilter">
             <h2>Equipment</h2>

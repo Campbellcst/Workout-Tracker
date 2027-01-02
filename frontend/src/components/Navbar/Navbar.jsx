@@ -1,10 +1,11 @@
 import "./Navbar.css";
 import logo from "../../assets/dumbbell.svg";
 import { Link } from "react-router";
-// import { useState } from "react";
+import { useState } from "react";
 
-function Navbar({ isLoggedIn, setIsLoggedIn }) {
-  
+function Navbar({ isLoggedIn, setIsLoggedIn, username }) {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
   async function handleLogout() {
     try {
       const response = await fetch("http://localhost:3000/login/logout", {
@@ -12,17 +13,21 @@ function Navbar({ isLoggedIn, setIsLoggedIn }) {
         headers: {
           "Content-Type": "application/json",
         },
-        credentials: "include"
+        credentials: "include",
       });
       if (!response.ok) {
         throw new Error("Logout failed");
       }
       setIsLoggedIn(false);
+      setDropdownOpen(false);
     } catch (err) {
       console.error("There was an error logging out: ", err);
     }
   }
 
+  async function handleDropdown() {
+    setDropdownOpen(!dropdownOpen);
+  }
 
   return (
     <div className="navbarContainer">
@@ -46,15 +51,28 @@ function Navbar({ isLoggedIn, setIsLoggedIn }) {
         <Link to="/log" className="nav">
           Log
         </Link>{" "}
-        {isLoggedIn === false && (
+        {!isLoggedIn && (
           <Link to="/login" className="nav">
             Login
           </Link>
         )}
-        {isLoggedIn === true && (
-          <Link to="/login" className="nav" onClick={handleLogout}>
-            Logout
-          </Link>
+
+        {isLoggedIn && (
+          <div className="userDropdown" className="nav">
+            <button className="userButton" onClick={handleDropdown}>
+              Hey, {username}!
+            </button>
+
+            {dropdownOpen && (
+              <div className="dropdownMenu">
+                <Link to="/profile" onClick={() => setDropdownOpen(false)}>
+                  Profile
+                </Link>
+
+                <button onClick={handleLogout}>Logout</button>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </div>

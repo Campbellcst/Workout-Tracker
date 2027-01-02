@@ -6,8 +6,7 @@ import { useOutletContext } from "react-router";
 function Login() {
   const { setIsLoggedIn } = useOutletContext();
 
-
-  const [username, setUsername] = useState("");
+  const { username, setUsername } = useOutletContext();
   const [password, setPassword] = useState("");
 
   function handleUsername(e) {
@@ -51,7 +50,7 @@ function Login() {
           <input
             type="text"
             name="username"
-            id="username"
+            id="username"            
             value={username}
             onChange={handleUsername}
           />
